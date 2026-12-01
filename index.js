@@ -13,6 +13,7 @@ const loadCommands = require('./utils/commandLoader');
 const config = require('./config');
 const startDashboard = require('./utils/dashboard');
 const handleAntiSpam = require('./utils/antiSpam');
+const startTelegramControl = require('./utils/telegramControl');
 
 const {
   createSession,
@@ -792,7 +793,9 @@ async function startBot() {
     sock,
     commands
   });
-
+startTelegramControl({ sock, commands }).catch(error => {
+  console.error('Telegram control startup error:', error.message);
+});
   if (phoneNumber) {
     try {
       console.log('\n⏳ Requesting pairing code...\n');
